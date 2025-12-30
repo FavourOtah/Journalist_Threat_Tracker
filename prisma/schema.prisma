@@ -1,0 +1,99 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id String @id @default(uuid())
+
+  email    String @unique
+  password String
+
+  firstName String?
+  lastName  String?
+
+  role Role @default(JOURNALIST)
+
+  threats        Threat[]
+  reports        Report[]
+  urlScanHistory UrlScanHistory[]
+  loginLogs      LoginLog[]
+
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+
+  hashedRefreshToken String?
+  deviceToken        String?
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  JOURNALIST
+}
+
+model Threat {
+  id            String   @id @default(uuid())
+  type          String
+  severity      String
+  description   String?
+  ipAddress     String?
+  encryptedInfo String?
+  metadata      String?
+  detectedBy    String?
+  detectedAt    DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  status String  @default("new")
+  notes  String?
+
+  reporterId String?
+  reporter   User?   @relation(fields: [reporterId], references: [id])
+
+  @@map("threats")
+}
+
+model Report {
+  id          String   @id @default(uuid())
+  description String
+  timestamp   DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@map("reports")
+}
+
+model UrlScanHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  url       String
+  flagged   Boolean
+  reason    String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model LoginLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  ipAddress String
+  location  String?
+  userAgent String
+  success   Boolean
+  createdAt DateTime @default(now())
+}

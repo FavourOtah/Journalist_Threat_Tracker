@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e9f7ef;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #c3e6cb;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .header {
+      color: #28a745;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">✅ Threat Submitted</div>
+    <p>Dear {{name}},</p>
+    <p>You successfully reported the following threat:</p>
+    <ul>
+      <li><strong>Type:</strong> {{type}}</li>
+      <li><strong>Description:</strong> {{description}}</li>
+    </ul>
+    <p>We’ll investigate and follow up if necessary. Stay safe.</p>
+    <p>— Security Team</p>
+    <div class="footer">Journalist Threat Monitoring System</div>
+  </div>
+</body>
+
+</html>

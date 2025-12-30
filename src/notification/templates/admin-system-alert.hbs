@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .header {
+            color: #007bff;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">🛡️ System-Detected Threat</div>
+        <p><strong>Type:</strong> {{type}}</p>
+        <p><strong>Description:</strong></p>
+        <p>{{description}}</p>
+        <p><strong>Detected By:</strong> System</p>
+        <div class="footer">Auto-alert by Journalist Threat Monitoring System</div>
+    </div>
+</body>
+
+</html>

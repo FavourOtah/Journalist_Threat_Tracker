@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff3cd;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .header {
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">⚠️ Suspicious Activity Detected</div>
+        <p>Hi {{name}},</p>
+        <p>We detected the following unusual activity on your account:</p>
+        <ul>
+            {{#each metadata}}
+            <li><strong>{{@key}}:</strong> {{this}}</li>
+            {{/each}}
+        </ul>
+        <p>If this wasn’t you, please update your credentials immediately and contact the security team.</p>
+        <div class="footer">Journalist Threat Monitoring System</div>
+    </div>
+</body>
+
+</html>
